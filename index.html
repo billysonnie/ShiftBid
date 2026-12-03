@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShiftBid - Preference-Based Shift Assignment</title>
+<meta name="description" content="ShiftBid runs a seniority-order shift bid: agents rank shift patterns, and the engine assigns seats by preference. Demo with fictional data only.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>ShiftBid</h1>
+  <p class="tagline">A shift bid cycle, run fairly and visibly.</p>
+  <p class="demo-note">Demo with fictional agents, preferences, and seats - not real people, and not from any real employer.</p>
+</header>
+
+<main>
+  <section class="scoreboard" aria-label="Bid outcome summary">
+    <div class="score">
+      <span class="score-value" id="got1st">-</span>
+      <span class="score-label">got their first choice</span>
+    </div>
+    <div class="score">
+      <span class="score-value" id="gotTop2">-</span>
+      <span class="score-label">got a top-2 choice</span>
+    </div>
+    <div class="score">
+      <span class="score-value" id="unfilled">-</span>
+      <span class="score-label">unfilled seats</span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Assignment results">
+    <h2>Assignment results (seniority order)</h2>
+    <table id="assignTable">
+      <thead><tr><th>Agent</th><th>Seniority</th><th>Assigned shift</th><th>Preference met</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="hint">Each agent, most senior first, receives their highest-ranked shift that still has an open seat.</p>
+  </section>
+
+  <section class="card" aria-label="Demand versus seats">
+    <h2>First-choice demand vs seats</h2>
+    <svg id="demandChart" role="img" aria-label="First-choice demand compared with seats for each shift pattern"></svg>
+    <p class="hint">Blue bars: agents ranking the pattern first. Grey bars: seats available. Demand above seats is where junior bidders get pushed down their list.</p>
+  </section>
+
+  <section class="card" aria-label="Preference satisfaction">
+    <h2>Preference satisfaction</h2>
+    <svg id="satChart" role="img" aria-label="How many agents received each preference rank"></svg>
+  </section>
+</main>
+
+<footer>
+  <p>ShiftBid demo. Agents, preferences, and seat counts are fictional. See the README for model limitations.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
